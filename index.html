@@ -420,100 +420,6 @@ nav button.on { color: var(--pu); font-weight: 700; border-top-color: var(--pu);
 #pdf-pages iframe { display: block; width: 100%; height: 100%; min-height: 70vh; border: 0; background: #ffffff; }
 @media (prefers-reduced-motion: reduce) { .tick span, .dot.g { animation: none; } .tick span { padding-left: 0; } }
 
-/* =========================================================
-   شبكة المنشورات (العرض على الحاسوب: 3 منشورات في كل صف)
-   ========================================================= */
-
-/* ---------- الحاوية الخاصة بالمنشورات ---------- */
-.posts-grid {
-    display: block;
-}
-
-/* ---------- الأجهزة اللوحية: منشوران في كل صف ---------- */
-@media (min-width: 768px) {
-
-    /* توسيع الصفحة الرئيسية فقط */
-    main.wide {
-        max-width: 980px;
-    }
-
-    /* تحويل الحاوية إلى شبكة */
-    main.wide .posts-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-        align-items: start;
-    }
-
-    /* إلغاء الهامش السفلي القديم داخل الشبكة */
-    main.wide .posts-grid .card {
-        margin-bottom: 0;
-    }
-}
-
-/* ---------- الحاسوب: ثلاثة منشورات في كل صف ---------- */
-@media (min-width: 1024px) {
-
-    /* توسيع الصفحة الرئيسية فقط */
-    main.wide {
-        max-width: 1280px;
-        padding-left: 24px;
-        padding-right: 24px;
-    }
-
-    /* ثلاثة أعمدة متساوية */
-    main.wide .posts-grid {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 20px;
-        align-items: start;
-    }
-
-    /* شكل البطاقة داخل الشبكة */
-    main.wide .posts-grid .card {
-        margin-bottom: 0;
-        border-radius: 8px;
-        transition: box-shadow 0.2s ease, transform 0.2s ease;
-    }
-
-    /* تأثير خفيف عند تمرير الماوس */
-    main.wide .posts-grid .card:hover {
-        box-shadow: 0 6px 18px rgba(11, 61, 121, 0.12);
-        transform: translateY(-2px);
-    }
-
-    /* تصغير ارتفاع الصور قليلا لتناسب البطاقة الأضيق */
-    main.wide .posts-grid .media-box img,
-    main.wide .posts-grid .media-box video {
-        max-height: 260px;
-    }
-
-    main.wide .posts-grid .grid-item {
-        height: 130px;
-    }
-
-    /* إبقاء مربع البحث والفلاتر واختصار الملخصات في المنتصف بعرض مريح */
-    main.wide #app > *:not(.posts-grid):not(.fab) {
-        max-width: 720px;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    /* المنشور المثبت يبقى بطاقة عادية داخل الشبكة */
-    main.wide .posts-grid .card.pinned {
-        grid-column: auto;
-    }
-}
-
-/* ---------- الشاشات الكبيرة جدا ---------- */
-@media (min-width: 1600px) {
-
-    main.wide {
-        max-width: 1440px;
-    }
-}
-
-
 /* =========================================
    نافذة سياسة الخصوصية
    ========================================= */
@@ -1083,7 +989,7 @@ function feed() {
     h += chips();
     if (!list.length) h += `<div class="empty">${flt === 'saved' && !q ? 'لم تحفظ أي منشور بعد' : t('empty')}</div>`;
     
-    h += '<div class="posts-grid">' + list.map(p => {
+    h += list.map(p => {
         const long = (p.body || '').length > 260, open = expanded.has(p.id), sv = saved.includes(p.id), fresh = lastSeen && p.ts > lastSeen;
         return `<div class="card ${p.pinned ? 'pinned' : ''}">
         ${p.pinned ? '<span class="pin-badge">📌 مثبت</span>' : ''}
@@ -1099,7 +1005,7 @@ function feed() {
             <button class="b r" data-del="${esc(p.id)}">${delId === p.id ? t('sure') : t('del')}</button>
         </div>` : ''}
         </div>`;
-    }).join('') + '</div>';
+    }).join('');
     
     if (canPost()) h += `<button class="fab" data-new="1">${ic('plus', 28)}</button>`;
     return h;
@@ -1144,7 +1050,6 @@ function render() {
     else if (tab === 'act') a.innerHTML = star();
     else if (tab === 'lib') a.innerHTML = lib();
     else a.innerHTML = subs();
-    document.querySelector('main').classList.toggle('wide', tab === 'home');
     renderNav(); renderMenu();
 }
 
